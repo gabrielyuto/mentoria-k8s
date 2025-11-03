@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-service
+  namespace: dev
+spec:
+  selector:
+    app: nginx              # Seleciona Pods que tenham o label "app: nginx"
+  ports:
+    - name: http            # Nome da porta (opcional, mas útil para identificar)
+      port: 80              # Porta exposta pelo Service dentro do cluster
+      targetPort: 80        # Porta no container (dentro do Pod) para a qual o tráfego será redirecionado
+  type: ClusterIP           # Tipo de Service — ClusterIP expõe apenas internamente no cluster

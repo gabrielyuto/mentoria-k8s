@@ -1,0 +1,26 @@
+# Versão da API do Kubernetes usada para criar este recurso
+apiVersion: v1
+
+# Tipo de recurso — neste caso, um Pod
+kind: Pod
+
+metadata:
+  # Nome do Pod (único dentro do namespace)
+  name: nginx-pod
+  
+  # Namespace onde o Pod será criado (útil para organizar os recursos)
+  namespace: dev
+
+spec:
+  # Lista de containers que serão executados dentro do Pod
+  containers:
+    - name: nginx                 # Nome do container (usado para logs e identificação)
+      image: nginx:latest         # Imagem Docker usada (neste caso, a do NGINX mais recente)
+      ports:
+        - containerPort: 80       # Porta exposta dentro do container (porta padrão HTTP)
+
+    - name: python                # Segundo container dentro do mesmo Pod
+      image: python:latest        # Imagem oficial do Python mais recente
+      command: ["sleep", "infinity"]
+      ports:
+        - containerPort: 5000     # Porta exposta dentro do container (pode ser usada pela aplicação Python)
